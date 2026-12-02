@@ -139,6 +139,9 @@ textarea { resize: vertical; min-height: 110px; }
 .form-submit:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(46,204,113,0.4); }
 .form-submit:disabled { opacity: 0.7; cursor: wait; transform: none; }
 .form-note { font-size: 11px; color: var(--muted); text-align: center; margin-top: 14px; line-height: 1.6; }
+.captcha-row { min-height: 78px; }
+.g-recaptcha { transform-origin: 0 0; }
+@media (max-width: 380px) { .g-recaptcha { transform: scale(0.88); } .captcha-row { min-height: 70px; } }
 /* SIDEBAR */
 .contact-sidebar { display: flex; flex-direction: column; gap: 20px; }
 .sidebar-card { background: var(--dark2); border: 1px solid var(--border); border-radius: 16px; padding: 28px; }
@@ -257,11 +260,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="form-block">
     <h2>Book a Kick-off Call</h2>
     <p>Fill this in and pick a time that suits you on the next screen.</p>
-    <form id="webform84429000007133064" action="https://crm.zoho.com.au/crm/WebToLeadForm" name="WebToLeads84429000007133064" method="POST" onsubmit="return submitJSC(this)" accept-charset="UTF-8">
+    <form id="webform84429000010037099" action="https://crm.zoho.com.au/crm/WebToLeadForm" name="WebToLeads84429000010037099" method="POST" onsubmit="return submitJSC(this)" accept-charset="UTF-8">
       <!-- Zoho CRM auth tokens — do not remove -->
-      <input type="text" style="display:none;" name="xnQsjsdp" value="48b6ce07f6c89f44242799d7b4cf50b8e925103aa7803622c480e4f4a2dfbf46">
+      <input type="text" style="display:none;" name="xnQsjsdp" value="d721f9ac662be46e683c8b4df3e3a8032afc90b2d5c64532a31490eecfb0d221">
       <input type="hidden" name="zc_gad" id="zc_gad" value="">
-      <input type="text" style="display:none;" name="xmIwtLD" value="bebc4295dd1b522e465c47daa73f2077e2d45d10c1ebc741353040d5f35302777ec44e72a43b8f60b24b52c3a7387929">
+      <input type="text" style="display:none;" name="xmIwtLD" value="3d84862020c3bcb13dc1a549979384214fc2c98dfe54b4d6f60ec5b827d42901d3715b1bc7ad831725fb0c239b1d75ac">
       <input type="text" style="display:none;" name="actionType" value="TGVhZHM=">
       <input type="text" style="display:none;" name="returnURL" value="https://calendly.com/elenore-jscpropertyinvestments/1-1-kick-off-call-with-elenore?utm_source=website&utm_medium=contact_form">
       <input type="text" style="display:none;" name="LEADCF177" value="Website">
@@ -328,13 +331,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <label for="message">Anything else we should know? (Optional)</label>
         <textarea id="message" name="Description" placeholder="Tell us about your situation, any specific suburbs you're interested in, or questions you have..."></textarea>
       </div>
+      <div class="form-group captcha-row">
+        <div class="g-recaptcha" data-sitekey="6Lcs9T0uAAAAAJYwU9ksfRNsimq_mm9tT39OXD78" data-theme="dark"></div>
+      </div>
       <button type="submit" class="form-submit" id="jscSubmitBtn">Book My Free Kick-off Call →</button>
       <p class="form-note">By submitting this form you agree to be contacted by JSC Property Investments. We respect your privacy and will never share your details.</p>
     </form>
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
     <iframe name="jscFrame" id="jscFrame" title="form submission" tabindex="-1" aria-hidden="true" style="display:none;width:0;height:0;border:0;" onload="window.jscFrameLoaded && jscFrameLoaded()"></iframe>
     <script>
     function checkMandatoryJSC() {
-      var lname = document.forms['WebToLeads84429000007133064']['Last Name'];
+      var lname = document.forms['WebToLeads84429000010037099']['Last Name'];
       if (!lname || lname.value.replace(/^\s+|\s+$/g,'').length === 0) {
         alert('Last Name cannot be empty.'); lname.focus(); return false;
       }
@@ -344,6 +351,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         if (at < 1 || dot < at + 2 || dot + 2 >= ev.length) {
           alert('Please enter a valid email address.'); emailEl.focus(); return false;
         }
+      }
+      if (typeof grecaptcha === 'undefined' || typeof grecaptcha.getResponse !== 'function' || !grecaptcha.getResponse()) {
+        alert('Please tick the "I’m not a robot" box before submitting. If you cannot see it, call (07) 2116 0317.');
+        return false;
       }
       return true;
     }
@@ -390,7 +401,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       return false;
     }
     </script>
-    <script id="wf_anal" src="https://crm.zohopublic.com.au/crm/WebFormAnalyticsServeServlet?rid=2cd4f567620d89f40df5f69e8ef15df8ae58777b4dbf93b9d37a0eeb7af96db35e89b6ed645088694011395a4f19078bgid2d000fd28df941635872fe72f41958e43d39c37ee9f5486b862d0db317a0ae0bgid3ef98a1e685ce2000aea0f4d9b53f839b0ed9ca6a3a8936f17e150413c03534dgidb24026970a7d37f819ae036bb3f94f001698d5601220c84d43aca03781e423f8&tw=6a4f0a0b83ed376754a17c7ee9d592f4abf91c15faf92b31604ba41a19b41778&version=v2"></script>
+    <script id="wf_anal" src="https://crm.zohopublic.com.au/crm/WebFormAnalyticsServeServlet?rid=31313622fd2221f705cec5804b6c31fe597366c55b784fe0ad6bf499ca7afe89187f55e30a6fd3d71c52a02f3f410fa8gid69028fee8b52912bc3f5c0144d56c4d38b69bffe1de253528c8ff4ad4bc2e185gidb20bc4af6e4aee6562007368043a3a27aaba6c8754ed94806f20a2bfcdac3572gid9bda1d655352005ed8653749130f1f2f00bf272177a6d81934daa91f4dc301b3&tw=c20bd220de626681fad0ea564da549e6776cfb7e020c5b8a8b0e0138de09b3f6&version=v2"></script>
   </div>
   <!-- SIDEBAR -->
   <div class="contact-sidebar">
